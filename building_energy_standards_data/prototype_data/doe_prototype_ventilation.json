@@ -1,0 +1,1384 @@
+{
+  "description": "DOE commercial prototype ventilation space types (PNNL): the outdoor-air requirement each prototype zone type is modelled with, as references to the 62.1 tables of this database where they apply, area-weighted blends of other entries, or the prototypes' own values. Not a database table: read by the prototype workflow (oa_from_besd.py).",
+  "source": "90.1_IECC_ventilation_and_DCV_requirements.xlsx (PNNL), sheet tbl_OA",
+  "units": {
+    "cfm_per_person": "cfm/person",
+    "cfm_per_ft2": "cfm/ft2",
+    "ft2_per_person": "ft2/person",
+    "combined_cfm_per_ft2": "cfm/ft2"
+  },
+  "tables": {
+    "62_1_1999": {
+      "used_for": "codes before 62.1-2004 (oa_version.json)",
+      "combined_occupancy_table": "62_1_2004",
+      "note": "the combined per-area rate divides the per-person rate by the 62_1_2004 occupancy, as the workbook's 99_Combined column does"
+    },
+    "62_1_2004": {
+      "used_for": "62.1-2004 and every later code (oa_version.json)"
+    }
+  },
+  "space_types": {
+    "apartment": {
+      "workbook_category": "Residiential single bedroom apartment",
+      "source": "55 cfm per apartment over 2.5 people (17.4 cfm/person), 950 ft2 units",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 17.4,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 380.0
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 17.4,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 380.0
+        }
+      }
+    },
+    "auditorium": {
+      "workbook_category": "Auditorium seating area",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Theaters",
+          "secondary": "Auditorium"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Public Assembly Spaces",
+          "secondary": "Auditorium seating area"
+        }
+      }
+    },
+    "classroom_lecture": {
+      "workbook_category": "Lecture Classroom",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Educational Facilities",
+          "secondary": "Lecture classroom"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Educational Facilities",
+          "secondary": "Lecture classroom"
+        }
+      }
+    },
+    "classroom_primary_school": {
+      "workbook_category": "Classrooms (ages 5-8)",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Education",
+          "secondary": "Classroom"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Educational Facilities",
+          "secondary": "Classrooms (ages 5-8)"
+        }
+      }
+    },
+    "classroom_secondary_school": {
+      "workbook_category": "Classrooms (age 9 plus)",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Education",
+          "secondary": "Classroom"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Educational Facilities",
+          "secondary": "Classrooms (age 9 plus)"
+        }
+      }
+    },
+    "computer_room": {
+      "workbook_category": "Computer (not printing)",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Miscellaneous Spaces",
+          "secondary": "Computer (not printing)"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Miscellaneous Spaces",
+          "secondary": "Computer (not printing)"
+        }
+      }
+    },
+    "conference": {
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "General",
+          "secondary": "Conference/meeting"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "General",
+          "secondary": "Conference/meeting"
+        }
+      }
+    },
+    "conference_meeting": {
+      "workbook_category": "Conference / meeting",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Offices",
+          "secondary": "Conference rooms"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "General",
+          "secondary": "Conference/meeting"
+        }
+      }
+    },
+    "conference_outpatient": {
+      "workbook_category": "Conference / meeting",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 15.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 66.66666666666667
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "General",
+          "secondary": "Conference/meeting"
+        },
+        "occupancy_ft2_per_person": 66.66666666666667
+      }
+    },
+    "corridor_public": {
+      "workbook_category": "Corridors (public spaces)",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Public Spaces",
+          "secondary": "Corridors and utilities"
+        },
+        "occupancy_ft2_per_person": 200.0
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "General",
+          "secondary": "Corridors"
+        },
+        "occupancy_ft2_per_person": 200.0
+      }
+    },
+    "corridor_school": {
+      "workbook_category": "Corridors (school)",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Education",
+          "secondary": "Corridors"
+        },
+        "occupancy_ft2_per_person": 200.0
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "General",
+          "secondary": "Corridors"
+        },
+        "occupancy_ft2_per_person": 200.0
+      }
+    },
+    "dining_cafeteria_fast_food": {
+      "workbook_category": "Cafeteria / fast food dining",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Foor and Beverage Service",
+          "secondary": "Cafeteria, fast food"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Food and Beverage Service",
+          "secondary": "Cafeteria/fast food dining"
+        }
+      }
+    },
+    "dining_foodservice": {
+      "workbook_category": "mix of dining and kitchen",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Foor and Beverage Service",
+          "secondary": "Cafeteria, fast food"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Food and Beverage Service",
+          "secondary": "Cafeteria/fast food dining"
+        }
+      },
+      "combined_average_of": {
+        "62_1_1999": [
+          "dining_cafeteria_fast_food",
+          "kitchen"
+        ],
+        "62_1_2004": [
+          "dining_restaurant",
+          "kitchen"
+        ]
+      },
+      "source": "mix of dining and kitchen (the workbook's tbl_OA row 26)"
+    },
+    "dining_hospital": {
+      "workbook_category": "Cafeteria / fast food dining",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Foor and Beverage Service",
+          "secondary": "Cafeteria, fast food"
+        },
+        "occupancy_ft2_per_person": 100.0
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Food and Beverage Service",
+          "secondary": "Cafeteria/fast food dining"
+        },
+        "occupancy_ft2_per_person": 100.0
+      }
+    },
+    "dining_restaurant": {
+      "workbook_category": "Restaurant dining rooms",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Foor and Beverage Service",
+          "secondary": "Dining rooms"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Food and Beverage Service",
+          "secondary": "Restaurant dining rooms"
+        }
+      }
+    },
+    "emergency_exam": {
+      "source": "2 air changes per hour (AIA / ASHRAE 170) over a 10 ft ceiling: the combined per-area rate only; occupancy as the workbook",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": null
+        },
+        "combined_cfm_per_ft2": 0.3333333333333333
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 50.0
+        },
+        "combined_cfm_per_ft2": 0.3333333333333333
+      }
+    },
+    "emergency_trauma": {
+      "source": "3 air changes per hour (AIA / ASHRAE 170) over a 10 ft ceiling: the combined per-area rate only; occupancy as the workbook",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": null
+        },
+        "combined_cfm_per_ft2": 0.5
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 50.0
+        },
+        "combined_cfm_per_ft2": 0.5
+      }
+    },
+    "emergency_triage": {
+      "source": "2 air changes per hour (AIA / ASHRAE 170) over a 10 ft ceiling: the combined per-area rate only; occupancy as the workbook",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": null
+        },
+        "combined_cfm_per_ft2": 0.3333333333333333
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 50.0
+        },
+        "combined_cfm_per_ft2": 0.3333333333333333
+      }
+    },
+    "guest_room_standard": {
+      "workbook_category": "Hotel standard guestroom",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": null
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 5.0,
+          "cfm_per_ft2": 0.06,
+          "ft2_per_person": 100.0
+        }
+      }
+    },
+    "guest_room_suite": {
+      "workbook_category": "Hotel suite",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": null
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 5.0,
+          "cfm_per_ft2": 0.06,
+          "ft2_per_person": 100.0
+        }
+      }
+    },
+    "guestroom_hotellarge_std": {
+      "workbook_category": "Hotel standard guestroom",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.13257575757575757,
+          "ft2_per_person": 176.0
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 5.0,
+          "cfm_per_ft2": 0.06,
+          "ft2_per_person": 176.0
+        }
+      }
+    },
+    "guestroom_hotellarge_suite": {
+      "workbook_category": "Hotel suite",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.14285714285714285,
+          "ft2_per_person": 280.0
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 5.0,
+          "cfm_per_ft2": 0.06,
+          "ft2_per_person": 280.0
+        }
+      }
+    },
+    "guestroom_hotelsmall_std": {
+      "workbook_category": "Hotel standard guestroom",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.09971509971509972,
+          "ft2_per_person": 234.0
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 5.0,
+          "cfm_per_ft2": 0.06,
+          "ft2_per_person": 234.0
+        }
+      }
+    },
+    "guestroom_hotelsmall_suite": {
+      "workbook_category": "Hotel suite",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.15873015873015872,
+          "ft2_per_person": 252.0
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 5.0,
+          "cfm_per_ft2": 0.06,
+          "ft2_per_person": 252.0
+        }
+      }
+    },
+    "gym_playing_area": {
+      "workbook_category": "Gym, stadium (play  area)",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 20.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 66.66666666666667
+        },
+        "combined_from_table": "62_1_2004"
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 20.0,
+          "cfm_per_ft2": 0.18,
+          "ft2_per_person": 66.66666666666667
+        }
+      }
+    },
+    "health_club_weights": {
+      "workbook_category": "Health club/weight rooms",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Specialty Shops",
+          "secondary": "Reducing salons"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Sports and Entertainment",
+          "secondary": "Health club/weight rooms"
+        }
+      }
+    },
+    "intensive_care_hospital": {
+      "workbook_category": "Critical and Intensive Care",
+      "source": "2 air changes per hour (AIA / ASHRAE 170) over a 10 ft ceiling: the combined per-area rate only; occupancy as the workbook",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": null
+        },
+        "combined_cfm_per_ft2": 0.3333333333333333
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 50.0
+        },
+        "combined_cfm_per_ft2": 0.3333333333333333
+      }
+    },
+    "kitchen_exh_driven": {
+      "workbook_category": "Kitchen",
+      "source": "exhaust-driven kitchen: the per-area rate is the hood make-up air the prototype sizes",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 15.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 50.0
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.7,
+          "ft2_per_person": 50.0
+        }
+      }
+    },
+    "kitchen_hospital": {
+      "workbook_category": "Kitchen",
+      "source": "exhaust-driven kitchen: the per-area rate is the hood make-up air the prototype sizes",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.075,
+          "ft2_per_person": 50.0
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.1575,
+          "ft2_per_person": 50.0
+        }
+      }
+    },
+    "kitchen_outpt": {
+      "workbook_category": "Kitchen",
+      "source": "exhaust-driven kitchen: the per-area rate is the hood make-up air the prototype sizes",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.225,
+          "ft2_per_person": 50.0
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.7,
+          "ft2_per_person": 50.0
+        }
+      }
+    },
+    "kitchen_restaurantfastfood": {
+      "workbook_category": "Kitchen",
+      "source": "exhaust-driven kitchen: the per-area rate is the hood make-up air the prototype sizes",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.07196718008719304,
+          "ft2_per_person": 50.0
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.15598359004359652,
+          "ft2_per_person": 50.0
+        }
+      }
+    },
+    "kitchen_restaurantsitdown": {
+      "workbook_category": "Kitchen",
+      "source": "exhaust-driven kitchen: the per-area rate is the hood make-up air the prototype sizes",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0749628683925229,
+          "ft2_per_person": 50.0
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.15748143419626146,
+          "ft2_per_person": 50.0
+        }
+      }
+    },
+    "kitchen_school": {
+      "workbook_category": "Kitchen",
+      "source": "exhaust-driven kitchen: the per-area rate is the hood make-up air the prototype sizes",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.224,
+          "ft2_per_person": 50.0
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.232,
+          "ft2_per_person": 50.0
+        }
+      }
+    },
+    "lab_hospital": {
+      "workbook_category": "Science laboratories",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Education",
+          "secondary": "Laboratories"
+        },
+        "occupancy_ft2_per_person": 200.0
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Educational Facilities",
+          "secondary": "Science laboratories"
+        },
+        "occupancy_ft2_per_person": 200.0
+      }
+    },
+    "laundry_hotellarge": {
+      "workbook_category": "Commercial laundry",
+      "source": "no outdoor air (exhaust-driven)",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Dry Cleaners, Laundries",
+          "secondary": "Commercial laundry"
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 100.0
+        }
+      }
+    },
+    "laundry_hotelsmall": {
+      "workbook_category": "Commercial laundry",
+      "source": "no outdoor air (exhaust-driven)",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 100.0
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 100.0
+        }
+      }
+    },
+    "library": {
+      "workbook_category": "Libraries",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Education",
+          "secondary": "Libraries"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Public Assembly Spaces",
+          "secondary": "Libraries"
+        }
+      }
+    },
+    "lobby_hospital": {
+      "workbook_category": "Lobbies",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Theaters",
+          "secondary": "Lobbies"
+        },
+        "occupancy_ft2_per_person": 750.0
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Public Assembly Spaces",
+          "secondary": "Lobbies"
+        },
+        "occupancy_ft2_per_person": 750.0
+      }
+    },
+    "lobby_hotel_motel_dorm": {
+      "workbook_category": "Lobbies/prefunction (hotel, motel, resort, dorm)",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Hotels, Motels, Resorts, Dormitories",
+          "secondary": "Lobbies"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Hotels, Motels, Resorts, Dormitories",
+          "secondary": "Lobbies/prefunction"
+        }
+      }
+    },
+    "lobby_main_entry": {
+      "workbook_category": "Main entry lobbies (office bldgs)",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Offices",
+          "secondary": "Reception areas"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Office Buildings",
+          "secondary": "Main entry lobbies"
+        }
+      }
+    },
+    "lobby_outpatient": {
+      "workbook_category": "Lobbies",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Theaters",
+          "secondary": "Lobbies"
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 6.66667,
+          "cfm_per_ft2": 0.06,
+          "ft2_per_person": 66.66666666666667
+        }
+      }
+    },
+    "mechanical_electrical": {
+      "workbook_category": "no requirement",
+      "source": "no requirement",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 667.0
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 667.0
+        }
+      }
+    },
+    "office": {
+      "workbook_category": "Office space",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Offices",
+          "secondary": "Office space"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Office Buildings",
+          "secondary": "Office space"
+        }
+      }
+    },
+    "office_hospital": {
+      "workbook_category": "Office space",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Offices",
+          "secondary": "Office space"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Office Buildings",
+          "secondary": "Office space"
+        },
+        "occupancy_ft2_per_person": 142.85714285714286
+      }
+    },
+    "office_hsp_basement": {
+      "workbook_category": "Office space",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Offices",
+          "secondary": "Office space"
+        },
+        "occupancy_ft2_per_person": 400.0
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Office Buildings",
+          "secondary": "Office space"
+        },
+        "occupancy_ft2_per_person": 400.0
+      }
+    },
+    "ofl_conf_class": {
+      "blend": {
+        "components": [
+          {
+            "space_type": "conference_meeting",
+            "fraction": 0.8024911416182767
+          },
+          {
+            "space_type": "classroom_lecture",
+            "fraction": 0.19750885838172338
+          }
+        ],
+        "component_table": "62_1_2004",
+        "round": {
+          "cfm_per_ft2": 4,
+          "ft2_per_person": 2
+        },
+        "note": "area-weighted (workbook tbl_OA: per-area SUMPRODUCT rounded to 4 places; occupancy 1 / sum(fraction / ft2 per person) rounded to 2; per-person = sum(fraction * cfm per person / ft2 per person) x that occupancy)"
+      },
+      "both_tables": true
+    },
+    "ofl_din_kitch": {
+      "blend": {
+        "components": [
+          {
+            "space_type": "break_room",
+            "fraction": 0.9632214975337451
+          },
+          {
+            "space_type": "kitchen",
+            "fraction": 0.03677850246625487
+          }
+        ],
+        "component_table": "62_1_2004",
+        "round": {
+          "cfm_per_ft2": 4,
+          "ft2_per_person": 2
+        },
+        "note": "area-weighted (workbook tbl_OA: per-area SUMPRODUCT rounded to 4 places; occupancy 1 / sum(fraction / ft2 per person) rounded to 2; per-person = sum(fraction * cfm per person / ft2 per person) x that occupancy)"
+      },
+      "both_tables": true
+    },
+    "ofl_elec_stair_atr_lob": {
+      "blend": {
+        "components": [
+          {
+            "space_type": "mechanical_electrical",
+            "fraction": 0.5697654524345225
+          },
+          {
+            "space_type": "corridor_public",
+            "fraction": 0.1558232050542333
+          },
+          {
+            "space_type": "corridor_public",
+            "fraction": 0.04224797217635804
+          },
+          {
+            "space_type": "lobby_main_entry",
+            "fraction": 0.2321633703348862
+          }
+        ],
+        "component_table": "62_1_2004",
+        "round": {
+          "cfm_per_ft2": 4,
+          "ft2_per_person": 2
+        },
+        "note": "area-weighted (workbook tbl_OA: per-area SUMPRODUCT rounded to 4 places; occupancy 1 / sum(fraction / ft2 per person) rounded to 2; per-person = sum(fraction * cfm per person / ft2 per person) x that occupancy)"
+      },
+      "both_tables": true
+    },
+    "ofl_elec_stair_shop": {
+      "blend": {
+        "components": [
+          {
+            "space_type": "mechanical_electrical",
+            "fraction": 0.6533677496842357
+          },
+          {
+            "space_type": "corridor_public",
+            "fraction": 0.1786873114188503
+          },
+          {
+            "space_type": "wood_metal_shop",
+            "fraction": 0.16794493889691392
+          }
+        ],
+        "component_table": "62_1_2004",
+        "round": {
+          "cfm_per_ft2": 4,
+          "ft2_per_person": 2
+        },
+        "note": "area-weighted (workbook tbl_OA: per-area SUMPRODUCT rounded to 4 places; occupancy 1 / sum(fraction / ft2 per person) rounded to 2; per-person = sum(fraction * cfm per person / ft2 per person) x that occupancy)"
+      },
+      "both_tables": true
+    },
+    "ofl_restrm_sto_lng_lock": {
+      "blend": {
+        "components": [
+          {
+            "space_type": "restroom",
+            "fraction": 0.5376337812636933
+          },
+          {
+            "space_type": "storage",
+            "fraction": 0.25513326334654407
+          },
+          {
+            "space_type": "storage",
+            "fraction": 0.15632149378798357
+          },
+          {
+            "space_type": "break_room",
+            "fraction": 0.0403543119343418
+          },
+          {
+            "space_type": "restroom",
+            "fraction": 0.01055714966743719
+          }
+        ],
+        "component_table": "62_1_2004",
+        "round": {
+          "cfm_per_ft2": 4,
+          "ft2_per_person": 2
+        },
+        "note": "area-weighted (workbook tbl_OA: per-area SUMPRODUCT rounded to 4 places; occupancy 1 / sum(fraction / ft2 per person) rounded to 2; per-person = sum(fraction * cfm per person / ft2 per person) x that occupancy)"
+      },
+      "both_tables": true
+    },
+    "ofm_din_kitch": {
+      "blend": {
+        "components": [
+          {
+            "space_type": "break_room",
+            "fraction": 0.694038948767613
+          },
+          {
+            "space_type": "kitchen",
+            "fraction": 0.30596105123238704
+          }
+        ],
+        "component_table": "62_1_2004",
+        "round": {
+          "cfm_per_ft2": 4,
+          "ft2_per_person": 2
+        },
+        "note": "area-weighted (workbook tbl_OA: per-area SUMPRODUCT rounded to 4 places; occupancy 1 / sum(fraction / ft2 per person) rounded to 2; per-person = sum(fraction * cfm per person / ft2 per person) x that occupancy)"
+      },
+      "both_tables": true
+    },
+    "ofm_restrm_sto_lob_lng": {
+      "blend": {
+        "components": [
+          {
+            "space_type": "restroom",
+            "fraction": 0.22
+          },
+          {
+            "space_type": "storage",
+            "fraction": 0.44
+          },
+          {
+            "space_type": "lobby_main_entry",
+            "fraction": 0.23
+          }
+        ],
+        "component_table": "62_1_2004",
+        "round": {
+          "cfm_per_ft2": 4,
+          "ft2_per_person": 2
+        },
+        "note": "area-weighted (workbook tbl_OA: per-area SUMPRODUCT rounded to 4 places; occupancy 1 / sum(fraction / ft2 per person) rounded to 2; per-person = sum(fraction * cfm per person / ft2 per person) x that occupancy)"
+      },
+      "both_tables": true
+    },
+    "ofm_stair_corr_elec": {
+      "blend": {
+        "components": [
+          {
+            "space_type": "corridor_public",
+            "fraction": 0.23
+          },
+          {
+            "space_type": "corridor_public",
+            "fraction": 0.58
+          },
+          {
+            "space_type": "mechanical_electrical",
+            "fraction": 0.19
+          }
+        ],
+        "component_table": "62_1_2004",
+        "round": {
+          "cfm_per_ft2": 4,
+          "ft2_per_person": 2
+        },
+        "note": "area-weighted (workbook tbl_OA: per-area SUMPRODUCT rounded to 4 places; occupancy 1 / sum(fraction / ft2 per person) rounded to 2; per-person = sum(fraction * cfm per person / ft2 per person) x that occupancy)"
+      },
+      "both_tables": true
+    },
+    "operating_room_hospital": {
+      "workbook_category": "Operating/Surgical Cystoscopic Rooms",
+      "source": "4 air changes per hour (AIA / ASHRAE 170) over a 10 ft ceiling: the combined per-area rate only; occupancy as the workbook",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": null
+        },
+        "combined_cfm_per_ft2": 0.6666666666666666
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 50.0
+        },
+        "combined_cfm_per_ft2": 0.6666666666666666
+      }
+    },
+    "operating_room_outpat": {
+      "source": "4 air changes per hour (AIA / ASHRAE 170) over a 10 ft ceiling: the combined per-area rate only; occupancy as the workbook",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": null
+        },
+        "combined_cfm_per_ft2": 0.6666666666666666
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 50.0
+        },
+        "combined_cfm_per_ft2": 0.6666666666666666
+      }
+    },
+    "outpat_msc": {
+      "source": "2 air changes per hour (AIA / ASHRAE 170) over a 10 ft ceiling: the combined per-area rate only; occupancy as the workbook",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": null
+        },
+        "combined_cfm_per_ft2": 0.3333333333333333
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 50.0
+        },
+        "combined_cfm_per_ft2": 0.3333333333333333
+      }
+    },
+    "patient_room_hospital": {
+      "workbook_category": "Patient Room",
+      "source": "2 air changes per hour (AIA / ASHRAE 170) over a 10 ft ceiling: the combined per-area rate only; occupancy as the workbook",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": null
+        },
+        "combined_cfm_per_ft2": 0.3333333333333333
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 100.0
+        },
+        "combined_cfm_per_ft2": 0.3333333333333333
+      }
+    },
+    "physical_therapy": {
+      "workbook_category": "Physical therapy",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Hospitals, Nursing and Convalescent Homes",
+          "secondary": "Physical therapy"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Hospitals, Nursing and Convalescent Homes",
+          "secondary": "Physical therapy"
+        }
+      }
+    },
+    "physical_therapy_hospital": {
+      "workbook_category": "Physical therapy",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Hospitals, Nursing and Convalescent Homes",
+          "secondary": "Physical therapy"
+        },
+        "occupancy_ft2_per_person": 200.0
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Hospitals, Nursing and Convalescent Homes",
+          "secondary": "Physical therapy"
+        },
+        "occupancy_ft2_per_person": 200.0
+      }
+    },
+    "procedure_hospital": {
+      "workbook_category": "Procedure",
+      "source": "3 air changes per hour (AIA / ASHRAE 170) over a 10 ft ceiling: the combined per-area rate only; occupancy as the workbook",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 50.0
+        },
+        "combined_cfm_per_ft2": 0.5
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 50.0
+        },
+        "combined_cfm_per_ft2": 0.5
+      }
+    },
+    "procedure_outpat": {
+      "source": "3 air changes per hour (AIA / ASHRAE 170) over a 10 ft ceiling: the combined per-area rate only; occupancy as the workbook",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": null
+        },
+        "combined_cfm_per_ft2": 0.5
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 50.0
+        },
+        "combined_cfm_per_ft2": 0.5
+      }
+    },
+    "procedure_room": {
+      "workbook_category": "Medical procedure",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Hospitals, Nursing and Convalescent Homes",
+          "secondary": "Medical procedure"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Hospitals, Nursing and Convalescent Homes",
+          "secondary": "Medical procedure"
+        }
+      }
+    },
+    "radiology_hospital": {
+      "workbook_category": "Medical procedure",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Hospitals, Nursing and Convalescent Homes",
+          "secondary": "Medical procedure"
+        },
+        "occupancy_ft2_per_person": 200.0
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Hospitals, Nursing and Convalescent Homes",
+          "secondary": "Medical procedure"
+        },
+        "occupancy_ft2_per_person": 200.0
+      }
+    },
+    "reception": {
+      "workbook_category": "Reception areas",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Offices",
+          "secondary": "Reception areas"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Office Buildings",
+          "secondary": "Reception areas"
+        },
+        "occupancy_ft2_per_person": 33.333333333333336
+      }
+    },
+    "reception_hospital": {
+      "workbook_category": "Reception areas",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Offices",
+          "secondary": "Reception areas"
+        },
+        "occupancy_ft2_per_person": 750.0
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Office Buildings",
+          "secondary": "Reception areas"
+        },
+        "occupancy_ft2_per_person": 750.0
+      }
+    },
+    "restroom": {
+      "workbook_category": "Restroom",
+      "source": "no outdoor air (exhaust-ventilated)",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 200.0
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 200.0
+        }
+      }
+    },
+    "sales_floor": {
+      "workbook_category": "Sales (except as below)",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Retail Stores, Sales Floors, and Show Room Floors",
+          "secondary": "Basement and street"
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Retail",
+          "secondary": "Sales (except as below)"
+        }
+      }
+    },
+    "storage": {
+      "workbook_category": "Storage rooms",
+      "source": "62.1-2004: average of the workbook's wet and dry storage rows (5 cfm/person, 0.09 cfm/ft2, 500 ft2/person)",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Retail Stores, Sales Floors, and Show Room Floors",
+          "secondary": "Storage rooms"
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 5.0,
+          "cfm_per_ft2": 0.09,
+          "ft2_per_person": 500.0
+        }
+      }
+    },
+    "warehouse": {
+      "workbook_category": "Warehouses",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Retail Stores, Sales Floors, and Show Room Floors",
+          "secondary": "Warehouses"
+        },
+        "occupancy_ft2_per_person": 500.0
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 10.0,
+          "cfm_per_ft2": 0.06,
+          "ft2_per_person": 500.0
+        }
+      }
+    },
+    "break_room": {
+      "workbook_category": "Break Room",
+      "source": "62.1-2004 has no break room: the 62-2010 / MCNYS Table 403.3.1.1 Offices: Break rooms values",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 0.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": null
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 5.0,
+          "cfm_per_ft2": 0.12,
+          "ft2_per_person": 20.0
+        }
+      },
+      "component_only": true
+    },
+    "kitchen": {
+      "workbook_category": "Kitchen",
+      "source": "62.1-2004 has no kitchen row: 7.5 cfm/person, 0.12 cfm/ft2 (the prototypes' kitchen)",
+      "62_1_1999": {
+        "row": {
+          "table": "level_3_ventilation_62_1_1999",
+          "primary": "Foor and Beverage Service",
+          "secondary": "Kitchen (cooking)"
+        }
+      },
+      "62_1_2004": {
+        "values": {
+          "cfm_per_person": 7.5,
+          "cfm_per_ft2": 0.12,
+          "ft2_per_person": 50.0
+        }
+      },
+      "component_only": true
+    },
+    "wood_metal_shop": {
+      "workbook_category": "Wood/metal shop",
+      "62_1_1999": {
+        "values": {
+          "cfm_per_person": 20.0,
+          "cfm_per_ft2": 0.0,
+          "ft2_per_person": 33.333333333333336
+        }
+      },
+      "62_1_2004": {
+        "row": {
+          "table": "level_3_ventilation_62_1_2004",
+          "primary": "Educational Facilities",
+          "secondary": "Wood/metal shop"
+        }
+      },
+      "component_only": true
+    }
+  }
+}
