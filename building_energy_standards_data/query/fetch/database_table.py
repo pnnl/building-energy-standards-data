@@ -137,14 +137,16 @@ def fetch_records_from_table_by_key_values(
             return fetch_table(conn, table_name)
 
         conditions = []
+        parameters = []
         for key, value in key_value_dict.items():
             if value is None:
                 conditions.append(f"{key} IS NULL")
             else:
-                conditions.append(f"{key} = '{value}'")
+                conditions.append(f"{key} = ?")
+                parameters.append(value)
         condition = " AND ".join(conditions)
         fetch_query = f"""SELECT * FROM  {table_name} WHERE {condition}"""
-        cur = conn.execute(fetch_query)
+        cur = conn.execute(fetch_query, parameters)
         data_header = list(map(lambda x: x[0], cur.description))
         return _convert_list_tuple_to_list_dict(cur.fetchall(), data_header)
     return []
