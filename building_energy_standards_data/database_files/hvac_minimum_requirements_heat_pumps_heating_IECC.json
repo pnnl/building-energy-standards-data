@@ -1161,7 +1161,7 @@
         "region": null,
         "minimum_capacity": 0,
         "maximum_capacity": 64999.99,
-        "start_date": "1/1/16",
+        "start_date": "1/1/2016",
         "end_date": "9/9/2999",
         "minimum_heating_seasonal_performance_factor": 8,
         "minimum_heating_seasonal_performance_factor_2": null,
