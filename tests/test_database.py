@@ -1,4 +1,5 @@
-import unittest, os, sqlite3, glob, shutil
+import unittest, os, re, sqlite3, glob, shutil
+from datetime import datetime
 from unittest import TestCase
 from unittest import mock
 import json
@@ -534,3 +535,41 @@ class TestCopyTemplateRecords(unittest.TestCase):
         # Should have 4 IECC-2027 records
         iecc_2027_records = [r for r in data if r.get("template") == "IECC-2027"]
         self.assertEqual(len(iecc_2027_records), 4)
+
+
+class TestDateFormatConsistency(unittest.TestCase):
+    """All start_date / end_date values in the JSON source files must be
+    M/D/YYYY strings (e.g. 9/9/1919) so they can be parsed consistently.
+    A null value is tolerated, as some 189.1 records have no dates."""
+
+    DATE_KEYS = ("start_date", "end_date")
+
+    def test_start_and_end_dates_use_m_d_yyyy_format(self):
+        files = sorted(
+            Path("building_energy_standards_data/database_files").glob("*.json")
+        )
+        self.assertTrue(files, "No JSON data files found")
+        bad = []
+        for file in files:
+            with open(file) as f:
+                data = json.load(f)
+            records = data if isinstance(data, list) else []
+            for idx, record in enumerate(records):
+                if not isinstance(record, dict):
+                    continue
+                for key in self.DATE_KEYS:
+                    if record.get(key) is None:
+                        continue
+                    value = record[key]
+                    try:
+                        datetime.strptime(value, "%m/%d/%Y")
+                        ok = bool(re.fullmatch(r"\d{1,2}/\d{1,2}/\d{4}", value))
+                    except (TypeError, ValueError):
+                        ok = False
+                    if not ok:
+                        bad.append(f"{file.name}[{idx}].{key} = {value!r}")
+        self.assertEqual(
+            bad,
+            [],
+            f"{len(bad)} date(s) not in M/D/YYYY format:\n" + "\n".join(bad[:50]),
+        )
