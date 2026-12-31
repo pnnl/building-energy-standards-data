@@ -883,7 +883,7 @@
         "method": "CS",
         "lighting_primary_space_type": "Office",
         "lighting_secondary_space_type": "Enclosed",
-        "lighting_power_density": 1.1,
+        "lighting_power_density": 1.11,
         "lighting_power_density_unit": "W/ft2",
         "supplemental_lighting_power_density": null,
         "supplemental_lighting_power_density_unit": "W/ft2",
